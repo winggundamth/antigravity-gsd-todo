@@ -6,7 +6,7 @@ This roadmap outlines the journey from a blank directory to a premium, modern, p
 
 ## Phases
 
-- [ ] **Phase 1: Functional Core** - Basic todo features with local persistence.
+- [x] **Phase 1: Functional Core** - Basic todo features with local persistence. (completed 2026-03-23)
 - [ ] **Phase 2: Modern Polish** - Premium UI/UX, animations, and dark mode.
 - [ ] **Phase 3: Final Ship** - Cleanup, verification, and final features.
 
@@ -57,7 +57,7 @@ Plans:
 
 | Phase | Plans Complete | Status | Completed |
 |-------|----------------|--------|-----------|
-| 1. Functional Core | 0/3 | Not started | - |
+| 1. Functional Core | 0/3 | Complete    | 2026-03-23 |
 | 2. Modern Polish | 0/2 | Not started | - |
 | 3. Final Ship | 0/1 | Not started | - |
 
