@@ -1,4 +1,5 @@
 import React, { useState } from 'react'
+import { motion } from 'framer-motion'
 import { Plus } from 'lucide-react'
 import { useTodoStore } from '../store/useTodoStore'
 import { Priority } from '../types'
@@ -58,6 +59,6 @@ export const TodoInput = () => {
           </button>
         ))}
       </div>
-    </form>
+    </motion.form>
   )
 }
