@@ -18,21 +18,21 @@ export const TodoInput = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-3 mb-8">
-      <div className="flex gap-2">
+    <form onSubmit={handleSubmit} className="flex flex-col gap-4 mb-10">
+      <div className="flex gap-3">
         <input
           type="text"
           value={text}
           onChange={(e) => setText(e.target.value)}
           placeholder="What needs to be done?"
-          className="flex-1 px-4 py-3 rounded-xl border border-gray-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white text-gray-900 placeholder-gray-400 shadow-sm"
+          className="flex-1 px-5 py-4 rounded-2xl border border-gray-200 dark:border-zinc-800 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:border-transparent transition-all bg-white dark:bg-zinc-900 text-gray-900 dark:text-zinc-50 placeholder-gray-400 dark:placeholder-zinc-500 shadow-sm"
         />
         <button
           type="submit"
-          className="bg-blue-600 hover:bg-blue-700 text-white p-3 rounded-xl transition-colors shadow-lg shadow-blue-200 flex items-center justify-center aspect-square"
+          className="bg-blue-600 hover:bg-blue-700 dark:bg-blue-500 dark:hover:bg-blue-600 text-white p-4 rounded-2xl transition-all shadow-lg shadow-blue-200 dark:shadow-none flex items-center justify-center aspect-square"
           aria-label="Add task"
         >
-          <Plus size={24} />
+          <Plus size={24} strokeWidth={2.5} />
         </button>
       </div>
       <div className="flex gap-2">
@@ -42,10 +42,10 @@ export const TodoInput = () => {
             type="button"
             onClick={() => setPriority(p)}
             className={cn(
-              "px-3 py-1 rounded-full text-xs font-medium capitalize transition-all border",
+              "px-4 py-1.5 rounded-full text-xs font-bold uppercase tracking-wider transition-all border",
               priority === p 
-                ? "bg-gray-900 text-white border-gray-900" 
-                : "bg-white text-gray-500 border-gray-200 hover:border-gray-300"
+                ? "bg-gray-900 dark:bg-zinc-50 text-white dark:text-zinc-900 border-gray-900 dark:border-zinc-50" 
+                : "bg-white dark:bg-zinc-900 text-gray-500 dark:text-zinc-400 border-gray-200 dark:border-zinc-800 hover:border-gray-300 dark:hover:border-zinc-700"
             )}
           >
             {p}
