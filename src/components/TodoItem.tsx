@@ -1,5 +1,6 @@
 import { Trash2, Check, Clock } from 'lucide-react'
 import { formatDistanceToNow } from 'date-fns'
+import { motion } from 'framer-motion'
 import { Todo } from '../types'
 import { useTodoStore } from '../store/useTodoStore'
 import { cn } from '../utils/lib'
@@ -20,10 +21,11 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
 
   return (
     <div className={cn(
-      "group flex items-center gap-4 p-5 mb-4 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 shadow-sm hover:shadow-md dark:hover:border-zinc-700 transition-all animate-in fade-in slide-in-from-bottom-2",
+      "group flex items-center gap-4 p-5 mb-4 rounded-2xl bg-white dark:bg-zinc-900 border border-gray-100 dark:border-zinc-800 shadow-sm hover:shadow-md dark:hover:border-zinc-700 transition-all",
       todo.completed && "opacity-60 bg-gray-50 dark:bg-zinc-900/50"
     )}>
-      <button
+      <motion.button
+        whileTap={{ scale: 0.8 }}
         onClick={() => toggleTodo(todo.id)}
         className={cn(
           "w-6 h-6 rounded-full border-2 flex items-center justify-center transition-all",
@@ -32,13 +34,21 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
             : "border-gray-300 dark:border-zinc-700 hover:border-blue-500 dark:hover:border-blue-400 bg-white dark:bg-zinc-900"
         )}
       >
-        {todo.completed && <Check size={14} strokeWidth={3} />}
-      </button>
+        {todo.completed && (
+          <motion.div
+            initial={{ scale: 0 }}
+            animate={{ scale: 1 }}
+            transition={{ type: "spring", stiffness: 500, damping: 30 }}
+          >
+            <Check size={14} strokeWidth={3} />
+          </motion.div>
+        )}
+      </motion.button>
 
       <div className="flex-1 min-w-0">
         <p className={cn(
           "text-gray-900 dark:text-zinc-50 font-semibold truncate transition-all",
-          todo.completed && "line-through text-gray-400 dark:text-zinc-500"
+          todo.completed && "line-through text-gray-400 dark:text-zinc-500 font-normal"
         )}>
           {todo.text}
         </p>
@@ -56,13 +66,15 @@ export const TodoItem = ({ todo }: TodoItemProps) => {
         </div>
       </div>
 
-      <button
+      <motion.button
+        whileHover={{ scale: 1.1 }}
+        whileTap={{ scale: 0.9 }}
         onClick={() => deleteTodo(todo.id)}
         className="opacity-0 group-hover:opacity-100 p-2 text-gray-400 dark:text-zinc-500 hover:text-red-500 dark:hover:text-red-400 hover:bg-red-50 dark:hover:bg-red-900/20 rounded-xl transition-all"
         aria-label="Delete task"
       >
         <Trash2 size={20} />
-      </button>
+      </motion.button>
     </div>
   )
 }

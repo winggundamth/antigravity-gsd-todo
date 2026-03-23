@@ -18,7 +18,13 @@ export const TodoInput = () => {
   }
 
   return (
-    <form onSubmit={handleSubmit} className="flex flex-col gap-4 mb-10">
+    <motion.form 
+      initial={{ opacity: 0, y: -20 }}
+      animate={{ opacity: 1, y: 0 }}
+      transition={{ duration: 0.5, delay: 0.1 }}
+      onSubmit={handleSubmit} 
+      className="flex flex-col gap-4 mb-10"
+    >
       <div className="flex gap-3">
         <input
           type="text"
